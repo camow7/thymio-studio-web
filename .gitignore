@@ -1,0 +1,5 @@
+node_modules/
+.venv/
+dist/test-fake-robot.html
+config.json
+__pycache__/

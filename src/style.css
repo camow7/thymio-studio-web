@@ -1,0 +1,211 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; height: 100dvh; -webkit-text-size-adjust: 100%; overscroll-behavior: none; font-family: "Nunito", "Segoe UI Rounded", "Segoe UI", system-ui, sans-serif; background: #f4f1ff; color: #2d2a4a; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+header { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: linear-gradient(90deg, #6c4cf5, #a347e8); color: #fff; }
+.brand { font-size: 22px; white-space: nowrap; }
+.spacer { flex: 1; }
+.kids { display: flex; gap: 6px; }
+.kid { border: 3px solid transparent; background: rgba(255,255,255,.18); color: #fff; font-size: 17px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.kid.active { background: #fff; color: #6c4cf5; border-color: #ffd23f; }
+.btn { border: 0; border-radius: 12px; padding: 9px 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.btn.blue { background: #ffd23f; color: #3b2a00; }
+.btn.ghost { background: rgba(255,255,255,.2); color: inherit; }
+.side .btn.ghost { background: #e6e0ff; color: #4b3cc4; }
+.status { display: flex; align-items: center; gap: 6px; font-weight: 700; background: rgba(0,0,0,.18); padding: 6px 12px; border-radius: 999px; }
+.status .dot { width: 12px; height: 12px; border-radius: 50%; background: #bbb; }
+.status.on .dot { background: #3ef07a; box-shadow: 0 0 8px #3ef07a; }
+.status.busy .dot { background: #ffd23f; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.tabs { display: flex; gap: 6px; padding: 6px 14px 0; background: #e9e4ff; }
+.tab { border: 0; background: transparent; font-size: 18px; font-weight: 800; padding: 10px 22px; border-radius: 14px 14px 0 0; cursor: pointer; color: #6a62a8; }
+.tab.active { background: #f4f1ff; color: #4b3cc4; }
+main { flex: 1; position: relative; min-height: 0; }
+.view { display: none; position: absolute; inset: 0; }
+.view.active { display: flex; }
+#blocklyDiv { flex: 1; min-width: 0; }
+
+.runbar { display: flex; gap: 10px; }
+.big { flex: 1; border: 0; border-radius: 18px; font-size: 30px; font-weight: 900; padding: 14px; color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+.big:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.go { background: #22c55e; } .go.running { background: #16a34a; animation: pulse 1.2s infinite; }
+.stop { background: #ef4444; flex: .7; }
+.simwrap { background: #fff; border-radius: 16px; border: 3px solid #e1dbff; overflow: hidden; }
+.simwrap canvas { display: block; width: 100%; touch-action: none; }
+.simControls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pad { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; }
+.pad button { height: 40px; border-radius: 10px; border: 0; background: #dcd5ff; font-size: 18px; cursor: pointer; }
+.pad button:active, .pad button.held { background: #6c4cf5; color: #fff; }
+.extras { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.extras button, .extras select, .files select { border: 0; background: #ede9ff; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 700; cursor: pointer; color: #3d3570; }
+.hint { font-size: 12px; color: #8a83b8; width: 100%; }
+.files { display: flex; gap: 6px; flex-wrap: wrap; }
+.files select { flex: 1; }
+.drive { flex: 1; display: flex; gap: 30px; padding: 24px; align-items: center; justify-content: center; }
+.dpad { display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 150px); gap: 12px; }
+.arrow { border: 0; border-radius: 34px; font-size: 70px; background: #fff; box-shadow: 0 8px 0 #cfc6ff; cursor: pointer; touch-action: none; user-select: none; }
+.arrow.held { background: #6c4cf5; box-shadow: 0 3px 0 #4b3cc4; transform: translateY(5px); }
+.arrow.stopc { background: #ffe1e1; box-shadow: 0 8px 0 #ffb3b3; }
+.drivePanel { display: flex; flex-direction: column; gap: 16px; width: 440px; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.swatch { aspect-ratio: 1; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 0 rgba(0,0,0,.12); cursor: pointer; }
+.swatch:active { transform: scale(.92); }
+.noises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.noise, .funbtn { border: 0; border-radius: 20px; background: #fff; box-shadow: 0 5px 0 #f3c2dc; font-size: 40px; padding: 10px; cursor: pointer; }
+.fun { display: flex; gap: 10px; }
+.funbtn { flex: 1; font-size: 22px; font-weight: 800; color: #4b3cc4; box-shadow: 0 5px 0 #cfc6ff; }
+.simwrap.small { max-width: 440px; }
+dialog { border: 0; border-radius: 20px; padding: 22px; width: min(560px, 92vw); box-shadow: 0 20px 60px rgba(40,20,120,.35); }
+dialog label { display: block; margin: 12px 0; font-weight: 700; }
+dialog input[type=range] { width: 70%; vertical-align: middle; } dialog input[type=text] { width: 100%; padding: 8px; font-size: 15px; border-radius: 8px; border: 2px solid #ddd; }
+dialog output { margin-left: 8px; font-weight: 800; color: #6c4cf5; }
+dialog .small { font-size: 13px; color: #666; }
+dialog pre { max-height: 200px; overflow: auto; background: #f4f4f8; font-size: 11px; padding: 8px; }
+dialog .row { text-align: right; }
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(140px); background: #2d2a4a; color: #fff; padding: 14px 22px; border-radius: 16px; font-size: 17px; font-weight: 700; transition: transform .3s; max-width: 90vw; z-index: 10; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+/* chunky blocks for little fingers */
+.blocklyTreeLabel, .blocklyToolboxCategoryLabel { font-size: 17px !important; font-weight: 800 !important; }
+.blocklyToolboxCategory { padding: 6px 4px !important; }
+@media (max-width: 1000px) { .dpad { grid-template-columns: repeat(3, 110px); grid-template-rows: repeat(3, 110px); } .arrow { font-size: 50px; } }
+/* make the block that's running really obvious */
+.blocklyHighlighted > .blocklyPath { stroke: #ffd23f !important; stroke-width: 7px !important; filter: drop-shadow(0 0 10px #ffb800); }
+
+#driveView { flex-direction: column; }
+.driveBanner { text-align: center; font-size: 20px; font-weight: 800; padding: 10px; background: #fff3c4; color: #6b4e00; }
+.driveBanner.on { background: #d9fbe5; color: #0f6b33; }
+.driveBanner button { border: 0; border-radius: 12px; background: #6c4cf5; color: #fff; font-size: 18px; font-weight: 800; padding: 8px 14px; margin-left: 8px; cursor: pointer; }
+
+/* ---------- touch basics ---------- */
+button, select, .swatch, .arrow { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.arrow, .pad button, .noise, .funbtn, .swatch, .big { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.peek { display: none; }
+header { padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+
+/* ---------- phones (portrait) + small tablets ---------- */
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; gap: 6px 8px; padding-bottom: 6px; }
+  .brand { font-size: 20px; }
+  .brand .lbl, #connectBtn .lbl, #statusText { display: none; }
+  .status { padding: 8px; }
+  .btn { padding: 8px 11px; }
+  .kids { order: 10; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .kids::-webkit-scrollbar { display: none; }
+  .kid { font-size: 15px; padding: 6px 12px; white-space: nowrap; flex: 0 0 auto; }
+  .tabs { padding: 4px 8px 0; }
+  .tab { flex: 1; font-size: 16px; padding: 10px 6px; }
+
+  /* drive: stack it, size by screen width */
+  #driveView { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .driveBanner { font-size: 15px; padding: 8px; }
+  .driveBanner button { font-size: 15px; padding: 6px 10px; }
+  .drive { flex-direction: column; gap: 16px; padding: 14px 12px calc(20px + env(safe-area-inset-bottom)); justify-content: flex-start; }
+  .dpad { grid-template-columns: repeat(3, min(25vw, 30dvh / 1, 104px)); grid-template-rows: repeat(3, min(25vw, 30dvh / 1, 104px)); gap: 10px; }
+  .arrow { font-size: min(10vw, 44px); border-radius: 24px; }
+  .drivePanel { width: 100%; gap: 12px; }
+  .swatches { grid-template-columns: repeat(5, min(15vw, 54px)); justify-content: space-between; gap: 8px; }
+  .swatch { border-width: 4px; }
+  .noises { gap: 8px; }
+  .noise { font-size: 32px; padding: 8px; border-radius: 16px; }
+  .funbtn { font-size: 16px; padding: 12px 4px; border-radius: 16px; }
+  .simwrap.small { max-width: none; }
+  dialog { padding: 16px; }
+  dialog input[type=range] { width: 100%; }
+}
+
+/* ---------- phones (landscape) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  header { padding-top: 4px; padding-bottom: 4px; }
+  .brand .lbl, #connectBtn .lbl, #statusText { display: none; }
+  .kid { font-size: 14px; padding: 4px 10px; }
+  .tabs { padding: 2px 8px 0; }
+  .tab { font-size: 14px; padding: 5px 16px; }
+  .driveBanner { font-size: 14px; padding: 4px; }
+  .drive { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); gap: 24px; align-items: center; justify-content: center; }
+  #driveView { overflow-y: auto; }
+  .drivePanel { max-width: 520px; }
+  .dpad { grid-template-columns: repeat(3, min(20vh, 80px)); grid-template-rows: repeat(3, min(20vh, 80px)); gap: 8px; flex: 0 0 auto; }
+  .arrow { font-size: min(11vh, 44px); border-radius: 22px; }
+  .drivePanel { width: auto; flex: 1; gap: 8px; }
+  .swatches { grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .noise { font-size: 26px; padding: 4px; }
+  .funbtn { font-size: 15px; padding: 8px 4px; }
+  .simwrap.small { display: none; }
+}
+
+/* iOS: no text selection / Copy-Look Up bubble anywhere in the app (long-press while driving) */
+html, body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, dialog input, .blocklyHtmlInput { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+
+/* ================= code view layout (all screens) ================= */
+#codeView { flex-direction: column; }
+.codebar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fbfaff; border-bottom: 2px solid #e6e0ff; flex-wrap: nowrap; }
+.cb { border: 0; border-radius: 14px; font-size: 18px; font-weight: 900; padding: 10px 16px; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.cb:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+.cb.go { background: #22c55e; color: #fff; font-size: 22px; padding: 10px 26px; }
+.cb.go.running { background: #16a34a; animation: pulse 1.2s infinite; }
+.cb.stop { background: #ef4444; color: #fff; font-size: 22px; padding: 10px 22px; }
+.cb.ghost { background: #ede9ff; color: #4b3cc4; box-shadow: none; }
+.cb.robot { background: #ede9ff; color: #4b3cc4; box-shadow: none; }
+.cb.robot.on { background: #6c4cf5; color: #fff; }
+.cb.small { font-size: 15px; padding: 6px 10px; }
+.cbsel { border: 0; border-radius: 14px; background: #ede9ff; color: #3d3570; font-size: 16px; font-weight: 800; padding: 10px 12px; max-width: 220px; }
+.codeMain { flex: 1; min-height: 0; display: flex; position: relative; }
+#blocklyDiv { flex: 1; min-width: 0; height: 100%; }
+.side { display: none; flex-direction: column; gap: 10px; padding: 10px; overflow-y: auto; background: #fbfaff; }
+.side.open { display: flex; }
+.sideHead { display: flex; align-items: center; justify-content: space-between; font-size: 17px; color: #4b3cc4; }
+/* big screens: docked on the right, narrower than before */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .side { width: clamp(300px, 27vw, 400px); border-left: 3px solid #e1dbff; }
+  .sideHead .cb { display: none; }
+}
+/* tablets & phones: floating drawer over the code (code keeps full width) */
+@media not all and (min-width: 1100px) and (min-height: 600px) {
+  .side { position: absolute; z-index: 80; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(340px, calc(100% - 20px)); max-height: calc(100% - 20px);
+          border-radius: 20px; border: 3px solid #e1dbff; box-shadow: 0 12px 40px rgba(40,20,120,.28); }
+}
+/* toolbox: big, finger-sized categories */
+.blocklyToolboxDiv, .blocklyToolbox { background: #f4f1ff !important; padding: 8px 6px !important; }
+.blocklyToolboxCategory { min-height: 48px; display: flex; align-items: center; margin: 6px 0; border-radius: 0 14px 14px 0; padding: 0 12px 0 8px !important; background: #fff; box-shadow: 0 2px 0 rgba(60,40,140,.08); }
+.blocklyToolboxCategory.blocklyToolboxSelected { box-shadow: none; }
+.blocklyToolboxCategoryLabel { font-size: 18px !important; font-weight: 800 !important; color: #3d3570; white-space: nowrap; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: #fff !important; }
+.blocklyToolboxCategoryIcon { display: none !important; }
+/* phones: compact bar */
+@media (max-width: 700px) {
+  .codebar { gap: 6px; padding: 6px 8px; }
+  .cb { font-size: 16px; padding: 9px 11px; }
+  .cb.go, .cb.stop { font-size: 18px; padding: 9px 14px; }
+  .cb .lbl { display: none; }
+  .cbsel { font-size: 14px; padding: 9px 6px; max-width: 92px; }
+  .blocklyToolboxCategory { min-height: 42px; padding: 0 8px 0 6px !important; }
+  .blocklyToolboxCategoryLabel { font-size: 15px !important; }
+  .side .hint { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .codebar { padding: 4px 8px; }
+  .cb { padding: 6px 12px; font-size: 15px; } .cb.go, .cb.stop { font-size: 17px; padding: 6px 14px; }
+}
+
+/* drawer: tighter controls */
+.side .simControls { gap: 6px; }
+.side .extras button, .side .extras select { padding: 7px 8px; font-size: 13px; }
+
+.codebar { overflow-x: auto; scrollbar-width: none; }
+.codebar::-webkit-scrollbar { display: none; }
+.cb, .cbsel { flex: 0 0 auto; }
+@media (max-width: 1099px) {
+  .cb .lbl { display: none; }
+  .cbsel { max-width: 170px; }
+}
+@media (max-width: 700px) {
+  .cbsel { max-width: 84px; }
+  .codebar .spacer { flex: 1 1 0; min-width: 0; }
+}
+
+@media (max-width: 700px) {
+  .codebar { gap: 4px; padding: 6px; }
+  .cb { padding: 8px 9px; font-size: 15px; }
+  .cb.go, .cb.stop { font-size: 17px; padding: 8px 11px; }
+  .cbsel { max-width: 62px; padding: 8px 4px; font-size: 13px; }
+}

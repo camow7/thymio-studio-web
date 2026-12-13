@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thymio Studio">
+<meta name="theme-color" content="#6c4cf5">
+<title>Thymio Studio Web</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand">🤖 <b class="lbl">Thymio Studio</b></div>
+  <div id="kids" class="kids"></div>
+  <div class="spacer"></div>
+  <div id="status" class="status off" title="Robot connection"><span class="dot"></span><span id="statusText">Pretend robot</span></div>
+  <button id="connectBtn" class="btn blue">🔌 <span class="lbl">Connect real robot</span></button>
+  <button id="settingsBtn" class="btn ghost" title="Grown-up settings">⚙️</button>
+</header>
+
+<nav class="tabs">
+  <button data-tab="code" class="tab active">🧩 Code it</button>
+  <button data-tab="drive" class="tab">🎮 Drive it</button>
+</nav>
+
+<main>
+  <section id="codeView" class="view active">
+    <div class="codebar">
+      <button id="goBtn" class="cb go">▶ GO</button>
+      <button id="stopBtn" class="cb stop">■ STOP</button>
+      <div class="spacer"></div>
+      <select id="exampleSel" class="cbsel" title="Examples"><option value="">📚 Examples</option></select>
+      <select id="levelSel" class="cbsel" title="Level"></select>
+      <button id="clearBtn" class="cb ghost" title="Start a new program">🗑️<span class="lbl"> New</span></button>
+      <button id="sheetBtn" class="cb robot" title="Show / hide the robot">🤖<span class="lbl"> Robot</span></button>
+    </div>
+    <div class="codeMain">
+      <div id="blocklyDiv"></div>
+      <aside class="side">
+        <div class="sideHead"><b>🤖 Robot</b><button id="sideClose" class="cb ghost small" title="Hide">✕</button></div>
+        <div class="simwrap"><canvas id="sim"></canvas></div>
+        <div id="simControls" class="simControls">
+          <div class="pad">
+            <span></span><button data-btn="forward">▲</button><span></span>
+            <button data-btn="left">◀</button><button data-btn="center">●</button><button data-btn="right">▶</button>
+            <span></span><button data-btn="backward">▼</button><span></span>
+          </div>
+          <div class="extras">
+            <button id="clapBtn">👏 clap</button>
+            <button id="tapBtn">👆 tap</button>
+            <select id="floorSel" title="Floor">
+              <option value="track">🛤️ racetrack</option>
+              <option value="wiggle">〰️ wiggly line</option>
+              <option value="table">🟫 table top</option>
+              <option value="blank">⬜ empty floor</option>
+            </select>
+            <button id="resetSim">↺ put back</button>
+          </div>
+          <div class="hint">Pretend-robot buttons, claps and taps. Drag the robot or the box around!</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="driveView" class="view">
+    <div id="driveBanner" class="driveBanner"></div>
+    <div class="drive">
+      <div class="dpad">
+        <span></span><button class="arrow" data-drive="f">⬆️</button><span></span>
+        <button class="arrow" data-drive="l">⬅️</button><button class="arrow stopc" data-drive="s">✋</button><button class="arrow" data-drive="r">➡️</button>
+        <span></span><button class="arrow" data-drive="b">⬇️</button><span></span>
+      </div>
+      <div class="drivePanel">
+        <div class="swatches" id="swatches"></div>
+        <div class="noises" id="noises"></div>
+        <div class="fun">
+          <button class="funbtn" id="danceBtn">💃 Dance!</button>
+          <button class="funbtn" id="rainbowBtn">🌈 Rainbow</button>
+          <button class="funbtn" id="songBtn">🎶 Song</button>
+        </div>
+        <div class="simwrap small"><canvas id="sim2"></canvas></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>⚙️ Grown-up settings</h2>
+    <label>Turn tuning (if a "quarter turn" isn't 90° on the real robot)
+      <input type="range" id="turnTrim" min="0.6" max="1.6" step="0.02"><output id="turnTrimV"></output></label>
+    <label>Step tuning (distance per "step")
+      <input type="range" id="stepTrim" min="0.5" max="2" step="0.05"><output id="stepTrimV"></output></label>
+    <label>Clap sensitivity (lower = hears quieter claps)
+      <input type="range" id="micThr" min="40" max="250" step="5"><output id="micThrV"></output></label>
+    <label>Kids' names (comma separated)
+      <input type="text" id="kidNames"></label>
+    <p class="small">Real robot: plug the Thymio wireless dongle (or USB cable) into this computer, switch the robot on (hold the middle button ~3 s), then press <b>Connect real robot</b>. Needs Chrome or Edge.</p>
+    <details><summary>Connection log</summary><pre id="log"></pre></details>
+    <div class="row"><button class="btn blue" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script>/*JS*/</script>
+</body>
+</html>

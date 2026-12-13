@@ -1,0 +1,2 @@
+# Let any local user open the Thymio (cable or wireless dongle) without joining dialout
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0617", MODE="0666"

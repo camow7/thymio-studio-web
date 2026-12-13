@@ -1,0 +1,13 @@
+{
+  "name": "thymio-studio-web",
+  "version": "1.0.0",
+  "description": "Kid-friendly block programming for the Thymio II robot, in any browser (iPad, iPhone, laptop) via a tiny Raspberry Pi / Linux bridge.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/protocol.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "blockly": "^13.5.1"
+  }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Thymio Studio Web (kids' Thymio app + USB robot bridge)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/thymio-studio-web/robot_bridge.py
+Restart=always
+RestartSec=3
+Environment=ROBOT_PORT=8088
+
+[Install]
+WantedBy=default.target

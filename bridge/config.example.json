@@ -1,0 +1,12 @@
+{
+  "kids": [
+    "Sam",
+    "Alex",
+    "Jo"
+  ],
+  "levels": {
+    "Sam": 2,
+    "Alex": 1,
+    "Jo": 1
+  }
+}
